@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "FM88 · Radio Ñemby 88.3 FM",
+  "short_name": "FM88 88.3",
+  "description": "Radio Ñemby 88.3 FM desde Fernando de la Mora, Paraguay. Música Tropical y Cachaca en vivo las 24 horas desde 1993. ¡La Primera... Siempre!",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
+  "orientation": "portrait",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "background_color": "#9E0B16",
+  "theme_color": "#9E0B16",
+  "lang": "es",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "/assets/aistudio/_emby_La_88_b_077eedfd.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/_emby_La_88_b_077eedfd.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
