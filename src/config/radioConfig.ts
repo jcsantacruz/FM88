@@ -2,6 +2,7 @@ import { RadioStationConfig } from '../types/radio';
 
 export const FM88_ASSETS = {
   logo: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
+  logoCentralWhite: '/assets/aistudio/fm88_logo_central_white.png',
   logoColor: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
   coverAlbum: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
   bannerCollage: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
@@ -12,11 +13,11 @@ export const CUPIDO_ASSETS = FM88_ASSETS;
 
 export const RADIO_CONFIG: RadioStationConfig = {
   name: 'FM88 · Somos 88.3 FM',
-  slogan: '¡La Primera... Siempre!',
+  slogan: 'LA PRIMERA SIEMPRE',
   description:
-    'Radio Ñemby 88.3 FM (FM88) desde Fernando de la Mora, Paraguay. Música Tropical y Cachaca en transmisión desde 1993.',
-  city: 'Fernando de la Mora',
-  country: 'Paraguay',
+    'Radio Ñemby 88.3 FM (FM88). Música Tropical y Cachaca en transmisión desde 1993.',
+  city: '',
+  country: '',
   website: 'https://radionemby883.com',
   casterUrl: 'https://radio.free-shoutcast.com/site/91965',
   phone: '+595 981 883 900',
@@ -29,6 +30,7 @@ export const RADIO_CONFIG: RadioStationConfig = {
     whatsapp: 'https://wa.me/595981883900',
     website: 'https://radionemby883.com',
   },
+  apkDownloadUrl: 'https://github.com/jcsantacruz/App/releases/tag/FM88APK',
   defaultStreamUrl: 'https://s3.free-shoutcast.com/stream/18004',
   backupStreams: [
     {

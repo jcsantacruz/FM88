@@ -1,167 +1,205 @@
 import React from 'react';
 
+export const MobileGraphicSvg: React.FC<{ className?: string; idPrefix?: string }> = ({
+  className = 'w-full h-full object-cover',
+  idPrefix = 'mob',
+}) => {
+  const mobileEqColumns = [
+    { x: 16, bars: 5 },
+    { x: 35, bars: 8 },
+    { x: 54, bars: 11 },
+    { x: 73, bars: 7 },
+    { x: 92, bars: 9 },
+    { x: 324, bars: 9 },
+    { x: 343, bars: 7 },
+    { x: 362, bars: 11 },
+    { x: 381, bars: 8 },
+    { x: 400, bars: 5 },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 430 932"
+      className={className}
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id={`${idPrefix}WaveA`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#E11D30" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#720612" stopOpacity="0.06" />
+        </linearGradient>
+
+        <linearGradient id={`${idPrefix}WaveB`} x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#3B030F" stopOpacity="0.46" />
+          <stop offset="100%" stopColor="#A30B1A" stopOpacity="0.08" />
+        </linearGradient>
+
+        <linearGradient id={`${idPrefix}EqFade`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#FF2D3F" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#E5192B" stopOpacity="0.16" />
+        </linearGradient>
+      </defs>
+
+      {/* Ondas fluidas adaptadas al formato vertical móvil */}
+      <path
+        d="M-30,130 C95,60 215,175 340,105 C395,75 430,90 460,72 L460,-20 L-30,-20 Z"
+        fill={`url(#${idPrefix}WaveA)`}
+      />
+      <path
+        d="M-30,520 C110,435 235,585 460,475 L460,940 L-30,940 Z"
+        fill={`url(#${idPrefix}WaveB)`}
+      />
+      <path
+        d="M-25,380 C115,320 265,455 455,345"
+        fill="none"
+        stroke="#FAF8F5"
+        strokeWidth="1.2"
+        strokeOpacity="0.13"
+      />
+      <path
+        d="M-25,585 C135,515 275,640 455,545"
+        fill="none"
+        stroke="#FAF8F5"
+        strokeWidth="1"
+        strokeOpacity="0.1"
+      />
+
+      {/* Arcos concéntricos de radio detrás del logo central */}
+      <g fill="none" stroke="#FAF8F5">
+        <circle cx="215" cy="272" r="112" strokeWidth="1" strokeOpacity="0.09" />
+        <circle cx="215" cy="272" r="168" strokeWidth="1" strokeOpacity="0.07" />
+        <circle cx="215" cy="272" r="228" strokeWidth="1" strokeOpacity="0.045" />
+      </g>
+
+      {/* Columnas simétricas de ecualizador visibles a ambos lados del logo */}
+      <g fill={`url(#${idPrefix}EqFade)`}>
+        {mobileEqColumns.map((col, colIdx) =>
+          Array.from({ length: col.bars }).map((_, rowIdx) => (
+            <rect
+              key={`${colIdx}-${rowIdx}`}
+              x={col.x}
+              y={325 - rowIdx * 10}
+              width="13"
+              height="5.5"
+              rx="2"
+            />
+          ))
+        )}
+      </g>
+
+      {/* Curvas decorativas inferior derecha en blanco cálido y acento amarillo visibles sobre la barra inferior */}
+      <path
+        d="M150,874 C255,816 345,808 455,754 L455,874 Z"
+        fill="#FAF8F5"
+        fillOpacity="0.15"
+      />
+      <path
+        d="M210,874 C295,826 365,820 455,774"
+        fill="none"
+        stroke="#FACC15"
+        strokeWidth="3.5"
+        strokeOpacity="0.52"
+      />
+    </svg>
+  );
+};
+
 export const AbstractGeometricBg: React.FC = () => {
+  const eqColumns = [
+    { x: 180, bars: 5 },
+    { x: 214, bars: 8 },
+    { x: 248, bars: 11 },
+    { x: 282, bars: 7 },
+    { x: 316, bars: 9 },
+    { x: 350, bars: 6 },
+    { x: 1090, bars: 6 },
+    { x: 1124, bars: 9 },
+    { x: 1158, bars: 7 },
+    { x: 1192, bars: 11 },
+    { x: 1226, bars: 8 },
+    { x: 1260, bars: 5 },
+  ];
+
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none -z-10 overflow-hidden fm-hero-canvas"
     >
+      {/* Versión escritorio (>= 768px) */}
       <svg
         viewBox="0 0 1440 900"
-        className="w-full h-full object-cover"
+        className="hidden md:block w-full h-full object-cover"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          {/* Cápsula 1: naranja a carmesí translúcido */}
-          <linearGradient id="capGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FF7A00" stopOpacity="0.45" />
+          <linearGradient id="waveRibbonA" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#D11627" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#720612" stopOpacity="0.04" />
+          </linearGradient>
+
+          <linearGradient id="waveRibbonB" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#3B030F" stopOpacity="0.36" />
             <stop offset="100%" stopColor="#A30B1A" stopOpacity="0.06" />
           </linearGradient>
-
-          {/* Cápsula 2: amarillo dorado a naranja */}
-          <linearGradient id="capGradB" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FACC15" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="#D93800" stopOpacity="0.04" />
-          </linearGradient>
-
-          {/* Cápsula 3: burdeos luminoso */}
-          <linearGradient id="capGradC" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FF5500" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#4A0415" stopOpacity="0.05" />
-          </linearGradient>
-
-          {/* Patrón Halftone Amarillo */}
-          <pattern id="halftoneYellow" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="2.1" fill="#FACC15" fillOpacity="0.45" />
-          </pattern>
-
-          {/* Patrón Halftone Naranja Brillante */}
-          <pattern id="halftoneOrange" width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="2.2" fill="#FF7A00" fillOpacity="0.52" />
-          </pattern>
         </defs>
 
-        {/* Halftone grids asimétricos */}
-        <rect
-          x="70"
-          y="110"
-          width="220"
-          height="160"
-          fill="url(#halftoneYellow)"
-          transform="rotate(-12 180 190)"
+        {/* Ondas suaves inspiradas en la muestra visual */}
+        <path
+          d="M-80,170 C240,60 560,260 920,140 C1180,55 1350,120 1520,75 L1520,-40 L-80,-40 Z"
+          fill="url(#waveRibbonA)"
         />
-        <rect
-          x="1080"
-          y="540"
-          width="260"
-          height="190"
-          fill="url(#halftoneOrange)"
-          transform="rotate(14 1210 635)"
+        <path
+          d="M-60,640 C260,510 560,760 940,590 C1190,480 1360,570 1520,490 L1520,940 L-60,940 Z"
+          fill="url(#waveRibbonB)"
         />
-        <circle cx="1290" cy="170" r="95" fill="url(#halftoneYellow)" opacity="0.65" />
-
-        {/* Cápsulas redondeadas inclinadas a 45 grados */}
-        <g transform="rotate(-45 240 240)">
-          <rect x="60" y="130" width="380" height="86" rx="43" fill="url(#capGradA)" />
-          <rect
-            x="160"
-            y="250"
-            width="280"
-            height="54"
-            rx="27"
-            fill="url(#capGradB)"
-            stroke="#FACC15"
-            strokeOpacity="0.22"
-            strokeWidth="1.2"
-          />
-        </g>
-
-        <g transform="rotate(-45 1160 320)">
-          <rect x="930" y="210" width="440" height="104" rx="52" fill="url(#capGradB)" />
-          <rect x="980" y="345" width="310" height="62" rx="31" fill="url(#capGradC)" />
-        </g>
-
-        <g transform="rotate(-45 840 760)">
-          <rect x="640" y="690" width="420" height="84" rx="42" fill="url(#capGradA)" />
-        </g>
-
-        {/* Arcos circulares delgados */}
-        <circle
-          cx="1240"
-          cy="180"
-          r="210"
+        <path
+          d="M-60,360 C320,270 640,470 1040,340 C1240,275 1380,330 1520,285"
           fill="none"
-          stroke="#FACC15"
-          strokeWidth="1.4"
-          strokeOpacity="0.34"
-        />
-        <circle
-          cx="1240"
-          cy="180"
-          r="275"
-          fill="none"
-          stroke="#FF7A00"
+          stroke="#FAF8F5"
           strokeWidth="1.2"
-          strokeOpacity="0.28"
-          strokeDasharray="10 14"
-        />
-        <circle
-          cx="150"
-          cy="740"
-          r="240"
-          fill="none"
-          stroke="#FACC15"
-          strokeWidth="1.3"
-          strokeOpacity="0.24"
-        />
-        <circle
-          cx="150"
-          cy="740"
-          r="175"
-          fill="none"
-          stroke="#FB923C"
-          strokeWidth="1.5"
-          strokeOpacity="0.35"
+          strokeOpacity="0.1"
         />
 
-        {/* Líneas finas diagonales en naranja y amarillo */}
-        <line
-          x1="-40"
-          y1="420"
-          x2="420"
-          y2="-40"
+        {/* Arcos de radio discretos detrás del centro */}
+        <g fill="none" stroke="#FAF8F5">
+          <circle cx="720" cy="390" r="240" strokeWidth="1" strokeOpacity="0.07" />
+          <circle cx="720" cy="390" r="340" strokeWidth="1" strokeOpacity="0.055" />
+          <circle cx="720" cy="390" r="450" strokeWidth="1" strokeOpacity="0.04" />
+        </g>
+
+        {/* Silueta simétrica y discreta de barras de ecualizador como en la muestra */}
+        <g fill="#E5192B" fillOpacity="0.24">
+          {eqColumns.map((col, colIdx) =>
+            Array.from({ length: col.bars }).map((_, rowIdx) => (
+              <rect
+                key={`${colIdx}-${rowIdx}`}
+                x={col.x}
+                y={465 - rowIdx * 16}
+                width="22"
+                height="9"
+                rx="3"
+              />
+            ))
+          )}
+        </g>
+
+        {/* Curvas sutiles inferior derecha en blanco cálido y acento amarillo */}
+        <path
+          d="M840,920 C1050,820 1240,810 1500,740 L1500,920 Z"
+          fill="#FAF8F5"
+          fillOpacity="0.1"
+        />
+        <path
+          d="M980,920 C1140,845 1290,835 1500,775"
+          fill="none"
           stroke="#FACC15"
-          strokeWidth="1.5"
+          strokeWidth="3"
           strokeOpacity="0.38"
         />
-        <line
-          x1="20"
-          y1="470"
-          x2="480"
-          y2="10"
-          stroke="#FB923C"
-          strokeWidth="1.2"
-          strokeOpacity="0.32"
-        />
-        <line
-          x1="960"
-          y1="920"
-          x2="1480"
-          y2="400"
-          stroke="#FACC15"
-          strokeWidth="1.5"
-          strokeOpacity="0.32"
-        />
-        <line
-          x1="1040"
-          y1="940"
-          x2="1520"
-          y2="460"
-          stroke="#FF7A00"
-          strokeWidth="1.2"
-          strokeOpacity="0.28"
-        />
       </svg>
+
+      {/* Versión móvil (< 768px): encuadre vertical completo para no recortar las ondas ni el ecualizador */}
+      <MobileGraphicSvg className="w-full h-full object-cover md:hidden" idPrefix="bgMob" />
     </div>
   );
 };

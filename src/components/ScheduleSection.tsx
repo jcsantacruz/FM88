@@ -12,12 +12,12 @@ export const ScheduleSection: React.FC = () => {
           Programación Principal
         </p>
         <h2
-          className="text-3xl sm:text-4xl font-black text-white tracking-tight font-heading"
+          className="text-3xl sm:text-4xl font-black text-[#FAF8F5] tracking-tight font-heading"
           style={{ textWrap: 'balance' }}
         >
           Nuestros Programas en Vivo
         </h2>
-        <p className="text-white/80 text-sm sm:text-base">
+        <p className="text-[#FAF8F5]/80 text-sm sm:text-base">
           Las voces que acompañan tus mañanas con la mejor música tropical y cachaca.
         </p>
       </div>
@@ -42,14 +42,14 @@ export const ScheduleSection: React.FC = () => {
                     <span>{prog.timeSlot}</span>
                   </span>
                   {isCurrent && (
-                    <span className="text-white font-extrabold flex items-center gap-1.5">
+                    <span className="text-[#FAF8F5] font-extrabold flex items-center gap-1.5">
                       <Radio className="w-4 h-4 text-[#FACC15]" />
                       <span>Al aire</span>
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading">
+                <h3 className="text-2xl sm:text-3xl font-black text-[#FAF8F5] tracking-tight font-heading">
                   {prog.title}
                 </h3>
 
@@ -58,10 +58,10 @@ export const ScheduleSection: React.FC = () => {
                   <span>Con {prog.host}</span>
                 </p>
 
-                <p className="text-sm text-white/80 leading-relaxed">{prog.description}</p>
+                <p className="text-sm text-[#FAF8F5]/80 leading-relaxed">{prog.description}</p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-white/70">
+              <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-[#FAF8F5]/70">
                 <span>{prog.statusCategory}</span>
                 <span className="text-[#FACC15]">{prog.tags.join(' · ')}</span>
               </div>

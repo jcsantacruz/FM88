@@ -45,7 +45,7 @@ export const QRCodeModal: React.FC<QRCodeModalProps> = ({ isOpen, onClose }) => 
             Escuchar FM88 en tu Teléfono
           </h3>
           <p className="text-xs text-[#FFD60A] font-semibold">
-            Radio Ñemby 88.3 FM · ¡La Primera... Siempre!
+            Radio Ñemby 88.3 FM · LA PRIMERA SIEMPRE
           </p>
         </div>
 

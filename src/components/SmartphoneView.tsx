@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useRadio } from '../context/RadioContext';
 import { FM88_ASSETS, RADIO_CONFIG } from '../config/radioConfig';
+import { MobileGraphicSvg } from './AbstractGeometricBg';
 import {
   Play,
   Pause,
@@ -15,6 +16,7 @@ import {
   Monitor,
   Clock,
   Mic,
+  Download,
 } from 'lucide-react';
 
 interface SmartphoneViewProps {
@@ -56,36 +58,46 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
   const programLabel = currentShow
     ? `${currentShow.title} · ${currentShow.host}`
     : isWeekend
-      ? 'FIN DE SEMANA ¡LA PRIMERA... SIEMPRE!'
-      : 'FM88 · ¡LA PRIMERA... SIEMPRE!';
+      ? 'FIN DE SEMANA · LA PRIMERA SIEMPRE'
+      : 'FM 88 · LA PRIMERA SIEMPRE';
 
   return (
-    <div className="min-h-screen text-white flex flex-col justify-between max-w-md mx-auto relative overflow-hidden pb-20">
-      {/* Header transparente integrado */}
-      <header className="sticky top-0 z-30 bg-[#28040C]/75 backdrop-blur-md border-b border-white/10 px-4 py-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+    <div className="min-h-screen text-[#FAF8F5] flex flex-col justify-between max-w-md mx-auto relative overflow-hidden pb-20 fm-hero-canvas">
+      {/* Gráfica vertical completa (ondas, arcos, ecualizador simétrico y curvas inferiores) */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <MobileGraphicSvg className="w-full h-full object-cover" idPrefix="phoneView" />
+      </div>
+
+      {/* Header integrado: pequeño logotipo + FM 88 */}
+      <header className="sticky top-0 z-30 bg-[#4A0415]/80 backdrop-blur-md border-b border-white/12 px-4 py-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 shrink-0">
           <img
-            src={FM88_ASSETS.logo}
-            alt="FM88 Somos 88.3 FM"
+            src={FM88_ASSETS.logoCentralWhite}
+            alt="Logotipo oficial FM 88"
             referrerPolicy="no-referrer"
-            className="w-10 h-10 object-contain shrink-0 drop-shadow"
+            className="w-10 h-10 object-contain shrink-0"
           />
-          <div className="flex flex-col leading-none">
-            <span className="text-sm font-extrabold tracking-tight text-white font-heading">
-              FM<span className="text-[#FACC15]">88</span> · 88.3
-            </span>
-            <span className="text-[10px] font-semibold text-[#FACC15] mt-0.5">
-              {RADIO_CONFIG.slogan}
-            </span>
-          </div>
+          <span className="text-base font-extrabold tracking-tight text-[#FAF8F5] font-heading whitespace-nowrap">
+            FM 88
+          </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <a
+            href={RADIO_CONFIG.apkDownloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instalar App"
+            className="px-2.5 py-1.5 rounded-full bg-[#FAF8F5]/15 hover:bg-[#FAF8F5]/25 border border-[#FAF8F5]/30 text-[#FAF8F5] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5 text-[#FACC15]" />
+            <span>Instalar App</span>
+          </a>
           {onSwitchToDesktop && (
             <button
               onClick={onSwitchToDesktop}
               title="Vista PC"
-              className="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-full bg-[#4A0415]/70 hover:bg-white/15 border border-white/20 text-[#FAF8F5] text-[11px] font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <Monitor className="w-3.5 h-3.5 text-[#FACC15]" />
               <span>PC</span>
@@ -94,8 +106,7 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
           <button
             onClick={onOpenQRModal}
             aria-label="Código QR"
-            style={{ border: '1px solid #FACC15' }}
-            className="p-2 rounded-full text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-[#4A0415]/70 border border-[#FACC15]/80 text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] transition-colors cursor-pointer"
           >
             <QrCode className="w-4 h-4" />
           </button>
@@ -103,41 +114,60 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
       </header>
 
       {/* Contenido Principal */}
-      <main className="flex-1 px-4 py-5 overflow-y-auto">
+      <main className="flex-1 px-4 py-4 overflow-y-auto relative z-10">
         {activeTab === 'player' && (
-          <div className="flex flex-col items-center justify-between gap-5 py-1">
+          <div className="flex flex-col items-center justify-between gap-4 py-1">
+            {/* Título + Eslogan exacto centrado + arco sutil */}
             <div className="text-center space-y-1">
-              <h1 className="text-2xl font-black tracking-tight text-white font-heading">
-                SOMOS 88.3 FM
+              <h1 className="text-2xl sm:text-3xl font-black italic tracking-tight text-[#FAF8F5] font-heading">
+                SOMOS FM 88
               </h1>
-              <p className="text-xs font-semibold text-white/85">
-                <span className="text-[#FACC15]">¡LA PRIMERA... SIEMPRE!</span> • Música Tropical y Cachaca
+              <p className="text-xs sm:text-sm font-bold tracking-[0.12em] uppercase text-[#FAF8F5]/95 text-center">
+                LA PRIMERA SIEMPRE
               </p>
+              <div className="flex justify-center pt-0.5" aria-hidden="true">
+                <svg viewBox="0 0 220 12" className="w-40 h-2">
+                  <path
+                    d="M10 10 Q110 2 210 10"
+                    fill="none"
+                    stroke="#FACC15"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeOpacity="0.85"
+                  />
+                </svg>
+              </div>
             </div>
 
-            {/* Logo oficial sin bloque blanco plano */}
-            <div className="flex items-center justify-center py-1">
+            {/* Logotipo oficial central con letras blancas 'La Primera Siempre' */}
+            <div className="relative flex items-center justify-center py-0.5">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 scale-110 rounded-full bg-[radial-gradient(circle,rgba(255,245,235,0.16)_0%,rgba(255,255,255,0)_68%)] pointer-events-none"
+              />
               <img
-                src={FM88_ASSETS.logo}
-                alt="FM88 La Primera Siempre"
+                src={FM88_ASSETS.logoCentralWhite}
+                alt="FM88 La Primera Siempre - Logo oficial"
                 referrerPolicy="no-referrer"
-                className={`w-48 h-40 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] transition-transform duration-300 ${
+                className={`relative z-10 w-48 h-40 object-contain transition-transform duration-300 ${
                   isPlaying ? 'scale-105' : 'scale-100'
                 }`}
               />
             </div>
 
-            {/* Tarjeta Cristal Oscuro */}
-            <div className="w-full fm-glass-card rounded-2xl p-4 text-center space-y-1.5 shadow-xl">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#FACC15]">
-                SINTONIZA
-              </p>
+            {/* Tarjeta Cristal Rojo Oscuro estilo muestra con cápsula SINTONIZA */}
+            <div className="w-full fm-glass-card rounded-2xl pt-5 pb-4 px-4 text-center space-y-1.5 relative mt-2">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                <span className="inline-block px-5 py-0.5 rounded-full bg-[#FACC15] text-[#111111] text-[11px] font-black uppercase tracking-[0.18em] shadow-sm whitespace-nowrap">
+                  SINTONIZA
+                </span>
+              </div>
 
-              <h2 className="text-base font-extrabold text-white truncate px-2 font-heading">
-                {isPlaying ? currentSongTitle : 'Señal en Vivo • 88.3 FM'}
+              <h2 className="text-base sm:text-lg font-extrabold text-[#FAF8F5] truncate px-2 font-heading">
+                {isPlaying ? currentSongTitle : 'Señal en Vivo • ÑEMBY FM'}
               </h2>
 
-              <p className="text-xs text-white/80 truncate">{programLabel}</p>
+              <p className="text-xs text-[#FAF8F5]/80 italic truncate">{programLabel}</p>
 
               {playbackState === 'error' && (
                 <button
@@ -149,22 +179,26 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
               )}
 
               <div className="flex items-end justify-center gap-1.5 h-6 pt-2" aria-hidden="true">
-                <span className={`w-1.5 h-4 bg-[#FACC15] rounded-full ${isPlaying ? 'animate-wave-1' : 'scale-y-35 opacity-60'}`} />
-                <span className={`w-1.5 h-5 bg-[#FF7A00] rounded-full ${isPlaying ? 'animate-wave-2' : 'scale-y-50 opacity-60'}`} />
-                <span className={`w-1.5 h-6 bg-white rounded-full ${isPlaying ? 'animate-wave-3' : 'scale-y-75 opacity-60'}`} />
-                <span className={`w-1.5 h-5 bg-[#FF7A00] rounded-full ${isPlaying ? 'animate-wave-4' : 'scale-y-45 opacity-60'}`} />
-                <span className={`w-1.5 h-4 bg-[#FACC15] rounded-full ${isPlaying ? 'animate-wave-5' : 'scale-y-60 opacity-60'}`} />
+                <span className={`w-1.5 h-3.5 bg-[#FAF8F5]/55 rounded-sm ${isPlaying ? 'animate-wave-1' : 'scale-y-35 opacity-65'}`} />
+                <span className={`w-1.5 h-5 bg-[#FACC15]/85 rounded-sm ${isPlaying ? 'animate-wave-2' : 'scale-y-50 opacity-75'}`} />
+                <span className={`w-1.5 h-4 bg-[#FACC15] rounded-sm ${isPlaying ? 'animate-wave-3' : 'scale-y-60 opacity-75'}`} />
+                <span className={`w-1.5 h-6 bg-[#FAF8F5] rounded-sm ${isPlaying ? 'animate-wave-4' : 'scale-y-85 opacity-80'}`} />
+                <span className={`w-1.5 h-5 bg-[#FAF8F5] rounded-sm ${isPlaying ? 'animate-wave-5' : 'scale-y-70 opacity-80'}`} />
+                <span className={`w-1.5 h-4 bg-[#FACC15] rounded-sm ${isPlaying ? 'animate-wave-2' : 'scale-y-55 opacity-75'}`} />
+                <span className={`w-1.5 h-3.5 bg-[#FAF8F5]/55 rounded-sm ${isPlaying ? 'animate-wave-1' : 'scale-y-40 opacity-65'}`} />
               </div>
             </div>
 
-            {/* Controles Principales */}
-            <div className="w-full flex flex-col items-center gap-4">
+            {/* Controles Principales directamente sobre el fondo institucional */}
+            <div className="w-full flex flex-col items-center gap-4 pt-1">
               <div className="flex items-center justify-center gap-6">
                 <button
                   onClick={() => setLoved(!loved)}
                   aria-label="Me gusta"
-                  className={`w-11 h-11 rounded-full border border-white/20 flex items-center justify-center transition-colors cursor-pointer ${
-                    loved ? 'bg-[#FACC15] text-[#111111]' : 'bg-white/10 text-white'
+                  className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                    loved
+                      ? 'bg-[#FACC15] border-[#FACC15] text-[#111111]'
+                      : 'bg-[#4A0415]/45 border-[#FAF8F5]/35 text-[#FAF8F5] hover:border-[#FACC15]'
                   }`}
                 >
                   <Heart className={`w-5 h-5 ${loved ? 'fill-current' : ''}`} />
@@ -180,7 +214,7 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                   <button
                     onClick={togglePlay}
                     aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
-                    className="relative z-10 w-18 h-18 rounded-full bg-[#FACC15] hover:bg-[#FDE047] active:scale-95 text-[#111111] flex items-center justify-center shadow-xl transition-transform cursor-pointer"
+                    className="relative z-10 w-16 h-16 rounded-full bg-[#FACC15] hover:bg-[#FDE047] active:scale-95 text-[#111111] flex items-center justify-center shadow-xl transition-transform cursor-pointer"
                   >
                     {isLoading ? (
                       <Loader2 className="w-7 h-7 animate-spin" />
@@ -196,23 +230,22 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                   href={`${whatsappBaseUrl}?text=¡Hola%20FM88%20Somos%2088.3%20FM!%20Quiero%20pedir%20un%20tema:`}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Pedir tema por WhatsApp"
-                  style={{ border: '1px solid #FACC15' }}
-                  className="w-11 h-11 rounded-full text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] flex items-center justify-center text-lg transition-colors"
+                  aria-label="Pedidos al WhatsApp"
+                  className="w-11 h-11 rounded-full border border-[#FAF8F5]/35 bg-[#4A0415]/45 hover:border-[#FACC15] text-[#FAF8F5] hover:text-[#FACC15] flex items-center justify-center text-lg transition-colors"
                 >
                   <i className="fa-brands fa-whatsapp" aria-hidden="true" />
                 </a>
               </div>
 
-              {/* Volumen */}
-              <div className="w-full max-w-xs flex items-center gap-3 px-3 py-2 fm-glass-card rounded-full">
+              {/* Volumen limpio estilo muestra */}
+              <div className="w-full max-w-xs flex items-center gap-3 px-2 py-1">
                 <button
                   onClick={toggleMute}
                   aria-label={isMuted ? 'Activar sonido' : 'Silenciar'}
-                  className="text-[#FACC15] cursor-pointer"
+                  className="text-[#FAF8F5]/90 hover:text-[#FACC15] cursor-pointer p-1"
                 >
                   {isMuted || volume === 0 ? (
-                    <VolumeX className="w-4 h-4 text-[#FB923C]" />
+                    <VolumeX className="w-4 h-4 text-[#FACC15]" />
                   ) : (
                     <Volume2 className="w-4 h-4" />
                   )}
@@ -226,24 +259,26 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                   value={isMuted ? 0 : volume}
                   onChange={(e) => setVolume(parseFloat(e.target.value))}
                   aria-label="Control de volumen"
-                  className="w-full h-1.5 bg-white/15 rounded-lg appearance-none cursor-pointer accent-[#FACC15]"
+                  className="w-full h-1.5 bg-[#FAF8F5]/25 rounded-lg appearance-none cursor-pointer accent-[#FACC15]"
                 />
 
-                <span className="text-[11px] font-mono tabular-nums text-white/80 w-8 text-right">
+                <span className="text-xs font-semibold tabular-nums text-[#FAF8F5]/90 w-9 text-right">
                   {Math.round((isMuted ? 0 : volume) * 100)}%
                 </span>
               </div>
 
-              {/* Botón secundario contorno fino WhatsApp */}
+              {/* Botón WhatsApp principal con texto exacto PEDIDOS AL WHATSAPP */}
               <a
                 href={`${whatsappBaseUrl}?text=¡Hola%20FM88%20Somos%2088.3%20FM!%20Quiero%20pedir%20esta%20canción%20en%20vivo:`}
                 target="_blank"
                 rel="noreferrer"
-                style={{ border: '1px solid #FACC15' }}
-                className="w-full py-3 px-4 rounded-full text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 px-4 rounded-full bg-[#4A0415]/75 hover:bg-[#FACC15] border border-[#FACC15] text-[#FAF8F5] hover:text-[#111111] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors group"
               >
-                <i className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
-                <span>Pedir Tema por WhatsApp</span>
+                <i
+                  className="fa-brands fa-whatsapp text-base text-[#FACC15] group-hover:text-[#111111] transition-colors"
+                  aria-hidden="true"
+                />
+                <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
               </a>
             </div>
           </div>
@@ -255,7 +290,7 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
               <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FACC15]">
                 Programación Principal
               </p>
-              <h2 className="text-xl font-black text-white mt-1 font-heading">
+              <h2 className="text-xl font-black text-[#FAF8F5] mt-1 font-heading">
                 Nuestros Programas en Vivo
               </h2>
             </div>
@@ -276,17 +311,17 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                         <Clock className="w-3.5 h-3.5" />
                         <span>{prog.timeSlot}</span>
                       </span>
-                      {isCurrent && <span className="text-white">Al aire</span>}
+                      {isCurrent && <span className="text-[#FAF8F5] font-extrabold">Al aire</span>}
                     </div>
 
-                    <h3 className="text-base font-black text-white font-heading">{prog.title}</h3>
+                    <h3 className="text-base font-black text-[#FAF8F5] font-heading">{prog.title}</h3>
 
                     <p className="text-xs font-bold text-[#FACC15] mt-1 flex items-center gap-1.5">
                       <Mic className="w-3.5 h-3.5 shrink-0" />
                       <span>Con {prog.host}</span>
                     </p>
 
-                    <p className="text-xs text-white/80 mt-2 leading-relaxed">{prog.description}</p>
+                    <p className="text-xs text-[#FAF8F5]/80 mt-2 leading-relaxed">{prog.description}</p>
                   </div>
                 );
               })}
@@ -296,15 +331,15 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
 
         {activeTab === 'whatsapp' && (
           <div className="space-y-4 pb-6">
-            <div className="fm-glass-card rounded-3xl p-6 text-center border border-[#FACC15]/30 space-y-3">
+            <div className="fm-glass-card rounded-3xl p-6 text-center space-y-3">
               <div className="w-14 h-14 rounded-full bg-[#FACC15] text-[#111111] mx-auto flex items-center justify-center text-2xl">
                 <i className="fa-brands fa-whatsapp" aria-hidden="true" />
               </div>
 
-              <h2 className="text-xl font-black text-white font-heading">
+              <h2 className="text-xl font-black text-[#FAF8F5] font-heading">
                 Cabina Radio Ñemby 88.3 FM
               </h2>
-              <p className="text-xs text-white/80 leading-relaxed">
+              <p className="text-xs text-[#FAF8F5]/80 leading-relaxed">
                 Envía tus mensajes, saludos y pedidos de música tropical y cachaca directo a nuestros locutores.
               </p>
 
@@ -317,17 +352,17 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                   href={`${whatsappBaseUrl}?text=¡Hola%20FM88!%20Quiero%20pedir%20una%20canción%20tropical:`}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#111111] font-extrabold text-xs flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-full bg-[#FAF8F5] hover:bg-white text-[#720612] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
-                  <span>Pedir Tema por WhatsApp</span>
+                  <i className="fa-brands fa-whatsapp text-sm" aria-hidden="true" />
+                  <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
                 </a>
 
                 <a
                   href={`${whatsappBaseUrl}?text=¡Hola%20FM88!%20Envío%20un%20saludo%20especial:`}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ border: '1px solid #FACC15' }}
-                  className="w-full py-3 rounded-full text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-full border border-[#FACC15] text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <span>Enviar Saludo al Aire</span>
                 </a>
@@ -343,21 +378,21 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                   href={RADIO_CONFIG.social.facebook}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-xl bg-white/10 hover:bg-white/15 text-center flex flex-col items-center gap-1.5 transition-colors"
+                  className="p-3 rounded-xl bg-[#4A0415]/60 hover:bg-[#4A0415]/80 border border-white/10 text-center flex flex-col items-center gap-1.5 transition-colors"
                 >
                   <div className="w-9 h-9 rounded-xl bg-[#1877F2] text-white flex items-center justify-center">
                     <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
                       <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z" />
                     </svg>
                   </div>
-                  <span className="text-[10px] font-bold text-white">Facebook</span>
-                  <span className="text-[9px] text-white/70 truncate w-full">radionemby883</span>
+                  <span className="text-[10px] font-bold text-[#FAF8F5]">Facebook</span>
+                  <span className="text-[9px] text-[#FAF8F5]/70 truncate w-full">radionemby883</span>
                 </a>
                 <a
                   href={RADIO_CONFIG.social.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-xl bg-white/10 hover:bg-white/15 text-center flex flex-col items-center gap-1.5 transition-colors"
+                  className="p-3 rounded-xl bg-[#4A0415]/60 hover:bg-[#4A0415]/80 border border-white/10 text-center flex flex-col items-center gap-1.5 transition-colors"
                 >
                   <div
                     className="w-9 h-9 rounded-xl text-white flex items-center justify-center"
@@ -370,14 +405,14 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
                     </svg>
                   </div>
-                  <span className="text-[10px] font-bold text-white">Instagram</span>
-                  <span className="text-[9px] text-white/70 truncate w-full">@somos88.3</span>
+                  <span className="text-[10px] font-bold text-[#FAF8F5]">Instagram</span>
+                  <span className="text-[9px] text-[#FAF8F5]/70 truncate w-full">@somos88.3</span>
                 </a>
                 <a
                   href={RADIO_CONFIG.social.tiktok}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-xl bg-white/10 hover:bg-white/15 text-center flex flex-col items-center gap-1.5 transition-colors"
+                  className="p-3 rounded-xl bg-[#4A0415]/60 hover:bg-[#4A0415]/80 border border-white/10 text-center flex flex-col items-center gap-1.5 transition-colors"
                 >
                   <div className="w-9 h-9 rounded-xl bg-[#000000] flex items-center justify-center">
                     <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
@@ -397,8 +432,8 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                       />
                     </svg>
                   </div>
-                  <span className="text-[10px] font-bold text-white">TikTok</span>
-                  <span className="text-[9px] text-white/70 truncate w-full">@somos88.3fm</span>
+                  <span className="text-[10px] font-bold text-[#FAF8F5]">TikTok</span>
+                  <span className="text-[9px] text-[#FAF8F5]/70 truncate w-full">@somos88.3fm</span>
                 </a>
               </div>
             </div>
@@ -406,12 +441,12 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
         )}
       </main>
 
-      {/* Bottom Tab Bar cristal oscuro */}
-      <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 fm-sticky-glass px-2 py-2 flex items-center justify-around">
+      {/* Bottom Tab Bar cristal rojo oscuro */}
+      <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 fm-sticky-glass px-2 py-1.5 flex items-center justify-around">
         <button
           onClick={() => setActiveTab('player')}
-          className={`flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition-colors cursor-pointer ${
-            activeTab === 'player' ? 'text-[#FACC15] font-extrabold' : 'text-white/70 hover:text-white'
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-4 rounded-xl transition-colors cursor-pointer ${
+            activeTab === 'player' ? 'text-[#FACC15] font-extrabold' : 'text-[#FAF8F5]/75 hover:text-[#FAF8F5]'
           }`}
         >
           <Radio className="w-5 h-5" />
@@ -420,8 +455,8 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
 
         <button
           onClick={() => setActiveTab('schedule')}
-          className={`flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition-colors cursor-pointer ${
-            activeTab === 'schedule' ? 'text-[#FACC15] font-extrabold' : 'text-white/70 hover:text-white'
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-4 rounded-xl transition-colors cursor-pointer ${
+            activeTab === 'schedule' ? 'text-[#FACC15] font-extrabold' : 'text-[#FAF8F5]/75 hover:text-[#FAF8F5]'
           }`}
         >
           <Calendar className="w-5 h-5" />
@@ -430,8 +465,8 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
 
         <button
           onClick={() => setActiveTab('whatsapp')}
-          className={`flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl transition-colors cursor-pointer ${
-            activeTab === 'whatsapp' ? 'text-[#FACC15] font-extrabold' : 'text-white/70 hover:text-white'
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-4 rounded-xl transition-colors cursor-pointer ${
+            activeTab === 'whatsapp' ? 'text-[#FACC15] font-extrabold' : 'text-[#FAF8F5]/75 hover:text-[#FAF8F5]'
           }`}
         >
           <MessageCircle className="w-5 h-5" />

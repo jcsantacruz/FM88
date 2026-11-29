@@ -14,25 +14,25 @@ export const StickyPlayer: React.FC = () => {
   const programLabel = currentShow
     ? `${currentShow.title} · ${currentShow.host}`
     : isWeekend
-      ? 'FIN DE SEMANA ¡LA PRIMERA... SIEMPRE!'
-      : 'FM88 · ¡LA PRIMERA... SIEMPRE!';
+      ? 'FIN DE SEMANA · LA PRIMERA SIEMPRE'
+      : 'FM 88 · LA PRIMERA SIEMPRE';
 
   return (
     <div className="fixed bottom-0 left-0 w-full z-40 fm-sticky-glass px-4 py-2.5 shadow-2xl">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-5">
-        {/* Miniatura Logo FM88 */}
+        {/* Miniatura Logo FM 88 intacto */}
         <div className="flex items-center gap-3 shrink-0">
           <img
-            src={FM88_ASSETS.logo}
-            alt="FM88 Radio Ñemby"
+            src={FM88_ASSETS.logoCentralWhite}
+            alt="FM 88 Radio Ñemby"
             referrerPolicy="no-referrer"
-            className="w-10 h-10 object-contain shrink-0 drop-shadow"
+            className="w-10 h-10 object-contain shrink-0"
           />
           <div className="hidden sm:flex flex-col leading-tight">
-            <span className="text-xs font-extrabold text-white tracking-wide font-heading">
-              FM<span className="text-[#FACC15]">88</span> · 88.3
+            <span className="text-xs font-extrabold text-[#FAF8F5] tracking-wide font-heading">
+              FM 88 · 88.3
             </span>
-            <span className="text-[10px] text-white/70 font-medium">
+            <span className="text-[10px] text-[#FAF8F5]/75 font-medium">
               En Vivo
             </span>
           </div>
@@ -58,16 +58,16 @@ export const StickyPlayer: React.FC = () => {
             <p className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FACC15] truncate">
               {programLabel}
             </p>
-            <p className="text-xs font-semibold text-white/90 truncate">
-              {isPlaying ? currentSongTitle : 'Señal en Vivo • 88.3 FM'}
+            <p className="text-xs font-semibold text-[#FAF8F5]/90 truncate">
+              {isPlaying ? currentSongTitle : 'Señal en Vivo • ÑEMBY FM'}
             </p>
           </div>
 
           {/* Ecualizador minimalista de barras */}
           <div className="hidden sm:flex items-end gap-1 h-5 shrink-0 px-2" aria-hidden="true">
-            <span className={`w-1 h-4 bg-[#FACC15] rounded-full ${isPlaying ? 'animate-wave-1' : 'scale-y-35 opacity-60'}`} />
-            <span className={`w-1 h-5 bg-[#FF7A00] rounded-full ${isPlaying ? 'animate-wave-2' : 'scale-y-50 opacity-60'}`} />
-            <span className={`w-1 h-5 bg-white rounded-full ${isPlaying ? 'animate-wave-3' : 'scale-y-70 opacity-60'}`} />
+            <span className={`w-1 h-4 bg-[#FAF8F5]/65 rounded-full ${isPlaying ? 'animate-wave-1' : 'scale-y-35 opacity-60'}`} />
+            <span className={`w-1 h-5 bg-[#FACC15] rounded-full ${isPlaying ? 'animate-wave-2' : 'scale-y-50 opacity-60'}`} />
+            <span className={`w-1 h-5 bg-[#FAF8F5] rounded-full ${isPlaying ? 'animate-wave-3' : 'scale-y-70 opacity-60'}`} />
             <span className={`w-1 h-4 bg-[#FACC15] rounded-full ${isPlaying ? 'animate-wave-4' : 'scale-y-40 opacity-60'}`} />
           </div>
         </div>
@@ -78,11 +78,11 @@ export const StickyPlayer: React.FC = () => {
             href={`https://wa.me/${RADIO_CONFIG.whatsappNumber}?text=¡Hola%20FM88%20Somos%2088.3%20FM!%20Quiero%20pedir%20un%20tema:`}
             target="_blank"
             rel="noreferrer"
-            style={{ border: '1px solid #FACC15' }}
-            className="text-[#FACC15] hover:bg-[#FACC15] hover:text-[#111111] px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2 transition-colors whitespace-nowrap"
+            aria-label="Pedidos al WhatsApp"
+            className="bg-[#4A0415]/80 border border-[#FACC15] text-[#FAF8F5] hover:bg-[#FACC15] hover:text-[#111111] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 transition-colors whitespace-nowrap group"
           >
-            <i className="fa-brands fa-whatsapp text-sm" aria-hidden="true" />
-            <span className="hidden md:inline">WhatsApp</span>
+            <i className="fa-brands fa-whatsapp text-sm text-[#FACC15] group-hover:text-[#111111] transition-colors" aria-hidden="true" />
+            <span className="hidden md:inline font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
           </a>
         </div>
       </div>

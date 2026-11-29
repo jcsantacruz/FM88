@@ -48,26 +48,26 @@ export const HeaderNav: React.FC = () => {
     <header
       className={`fixed top-0 left-0 w-full z-40 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#28040C]/80 backdrop-blur-md border-b border-white/10'
-          : 'bg-transparent'
+          ? 'bg-[#4A0415]/88 backdrop-blur-md border-b border-white/15'
+          : 'bg-[#4A0415]/45 backdrop-blur-sm border-b border-white/10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
-        {/* Zona 1: Logotipo FM88 integrado sobre el lienzo */}
+        {/* Zona 1: Logotipo original FM 88 intacto + identificación textual FM 88 */}
         <a href="#inicio" className="flex items-center gap-3 whitespace-nowrap shrink-0 group">
           <img
-            src={FM88_ASSETS.logo}
-            alt="FM88 Radio Ñemby 88.3 FM"
+            src={FM88_ASSETS.logoCentralWhite}
+            alt="Logotipo oficial FM 88"
             referrerPolicy="no-referrer"
-            className="w-12 h-12 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-105"
+            className="w-11 h-11 object-contain shrink-0"
           />
-          <span className="text-lg font-extrabold tracking-tight text-white font-heading whitespace-nowrap">
-            FM<span className="text-[#FACC15]">88</span>
+          <span className="text-lg font-extrabold tracking-tight text-[#FAF8F5] font-heading whitespace-nowrap">
+            FM 88
           </span>
         </a>
 
         {/* Zona 2: Enlaces limpios con indicador amarillo activo */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-white">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#FAF8F5]">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -78,7 +78,7 @@ export const HeaderNav: React.FC = () => {
                 className={`py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'border-[#FACC15] text-[#FACC15]'
-                    : 'border-transparent text-white/85 hover:text-white hover:border-[#FACC15]/60'
+                    : 'border-transparent text-[#FAF8F5]/85 hover:text-[#FAF8F5] hover:border-white/40'
                 }`}
               >
                 {item.label}
@@ -87,11 +87,11 @@ export const HeaderNav: React.FC = () => {
           })}
         </nav>
 
-        {/* Zona 3: 1 Acción principal sutil */}
+        {/* Zona 3: Acción principal limpia */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={togglePlay}
-            className="bg-[#FACC15] hover:bg-[#FDE047] active:scale-95 text-[#111111] px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap shrink-0"
+            className="bg-[#FAF8F5] hover:bg-white active:scale-95 text-[#720612] px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             <span>{isPlaying ? 'Pausar' : 'Escuchar'}</span>
@@ -100,7 +100,7 @@ export const HeaderNav: React.FC = () => {
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="md:hidden text-white hover:text-[#FACC15] p-2 rounded-lg cursor-pointer"
+            className="md:hidden text-[#FAF8F5] hover:text-[#FACC15] p-2 rounded-lg cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -109,7 +109,7 @@ export const HeaderNav: React.FC = () => {
 
       {/* Menú móvil desplegable */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#28040C]/95 backdrop-blur-lg border-b border-white/10 px-6 py-5 flex flex-col gap-3">
+        <div className="md:hidden bg-[#4A0415]/95 backdrop-blur-lg border-b border-white/15 px-6 py-5 flex flex-col gap-3">
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -118,8 +118,8 @@ export const HeaderNav: React.FC = () => {
                 setActiveSection(item.id);
                 closeMobileMenu();
               }}
-              className={`text-base font-semibold py-1.5 border-l-0 ${
-                activeSection === item.id ? 'text-[#FACC15]' : 'text-white/90 hover:text-[#FACC15]'
+              className={`text-base font-semibold py-1.5 ${
+                activeSection === item.id ? 'text-[#FACC15]' : 'text-[#FAF8F5]/90 hover:text-[#FAF8F5]'
               }`}
             >
               {item.label}

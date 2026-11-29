@@ -7,21 +7,21 @@ export const WhatsAppCabinaSection: React.FC = () => {
 
   return (
     <section id="pedidos" className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto fm-glass-card rounded-3xl p-8 sm:p-10 shadow-xl border border-[#FACC15]/30">
+      <div className="max-w-5xl mx-auto fm-glass-card rounded-3xl p-8 sm:p-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-2.5 text-center md:text-left">
             <p className="text-xs uppercase tracking-[0.2em] font-extrabold text-[#FACC15]">
-              Cabina Directa · {RADIO_CONFIG.city}, {RADIO_CONFIG.country}
+              Cabina Directa
             </p>
 
             <h2
-              className="text-2xl sm:text-3xl font-black text-white tracking-tight font-heading"
+              className="text-2xl sm:text-3xl font-black text-[#FAF8F5] tracking-tight font-heading"
               style={{ textWrap: 'balance' }}
             >
-              Pide tu música tropical o cachaca al aire
+              PEDÍ TU CANCIÓN FAVORITA
             </h2>
 
-            <p className="text-white/80 text-sm sm:text-base max-w-xl">
+            <p className="text-[#FAF8F5]/80 text-sm sm:text-base max-w-xl">
               Envía tu mensaje o nota de voz directo a la cabina de Radio Ñemby 88.3 FM.
             </p>
 
@@ -35,9 +35,10 @@ export const WhatsAppCabinaSection: React.FC = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="shrink-0 bg-[#FACC15] hover:bg-[#FDE047] active:scale-95 text-[#111111] font-extrabold text-sm px-7 py-3.5 rounded-full shadow-lg flex items-center gap-2.5 transition-all whitespace-nowrap"
+            className="shrink-0 bg-[#FAF8F5] hover:bg-white active:scale-95 text-[#720612] font-bold text-sm px-7 py-3.5 rounded-full shadow-md flex items-center gap-2.5 transition-all whitespace-nowrap"
           >
-            <span>Escribir por WhatsApp</span>
+            <i className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
+            <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
             <Send className="w-4 h-4" />
           </a>
         </div>

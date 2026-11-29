@@ -102,7 +102,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sleepTimer, setSleepTimerMinutes] = useState<number | null>(null);
   const [currentSongTitle, setCurrentSongTitle] = useState<string>(
-    'Señal en Vivo • 88.3 FM'
+    'Señal en Vivo • ÑEMBY FM'
   );
 
   // Live Shoutcast metadata polling
@@ -278,7 +278,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       navigator.mediaSession.metadata = new MediaMetadata({
         title: currentSongTitle || (currentShow ? currentShow.title : RADIO_CONFIG.name),
         artist: 'Radio Ñemby 88.3 FM · Música Tropical y Cachaca',
-        album: '¡La Primera... Siempre!',
+        album: 'LA PRIMERA SIEMPRE',
         artwork: [{ src: FM88_ASSETS.logo, sizes: '512x512', type: 'image/png' }],
       });
 
