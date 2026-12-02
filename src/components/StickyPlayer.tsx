@@ -79,10 +79,10 @@ export const StickyPlayer: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Pedidos al WhatsApp"
-            className="bg-[#4A0415]/80 border border-[#FACC15] text-[#FAF8F5] hover:bg-[#FACC15] hover:text-[#111111] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 transition-colors whitespace-nowrap group"
+            className="bg-[#26d367] hover:bg-[#21ba5a] border border-white/25 text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 shadow-sm transition-colors whitespace-nowrap"
           >
-            <i className="fa-brands fa-whatsapp text-sm text-[#FACC15] group-hover:text-[#111111] transition-colors" aria-hidden="true" />
-            <span className="hidden md:inline font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
+            <i className="fa-brands fa-whatsapp text-sm text-white" aria-hidden="true" />
+            <span className="hidden md:inline font-bold tracking-wide text-white">PEDIDOS AL WHATSAPP</span>
           </a>
         </div>
       </div>

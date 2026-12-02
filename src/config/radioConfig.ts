@@ -7,6 +7,8 @@ export const FM88_ASSETS = {
   coverAlbum: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
   bannerCollage: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
   heroBanner: '/assets/aistudio/_emby_La_88_b_077eedfd.png',
+  hostCamino: '/assets/aistudio/Camino_al_labuero_598daec7.png',
+  hostManana: '/assets/aistudio/La_ma_an_tropical_c3548d21.png',
 };
 
 export const CUPIDO_ASSETS = FM88_ASSETS;
@@ -63,7 +65,7 @@ export const RADIO_CONFIG: RadioStationConfig = {
       days: 'Lunes a Viernes',
       description:
         'Arranca la jornada con toda la energía tropical, información local, buena onda y los clásicos de cachaca que acompañan tu camino al trabajo.',
-      image: FM88_ASSETS.logo,
+      image: FM88_ASSETS.hostCamino,
       tags: ['Tropical', 'Cachaca', 'Mañana'],
       statusCategory: 'Primera Mañana',
       highlightText: 'Con Antonio Javier y Hugo Alejandro',
@@ -79,7 +81,7 @@ export const RADIO_CONFIG: RadioStationConfig = {
       days: 'Lunes a Viernes',
       description:
         'El ritmo que enciende la media mañana en Paraguay. Éxitos tropicales, cachaca de colección, saludos en vivo y tus pedidos directos al WhatsApp de cabina.',
-      image: FM88_ASSETS.logo,
+      image: FM88_ASSETS.hostManana,
       tags: ['Cachaca', 'Pedidos', 'En Vivo'],
       statusCategory: 'Media Mañana',
       highlightText: 'Con Osmar Suárez',

@@ -117,18 +117,18 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
       <main className="flex-1 px-4 py-4 overflow-y-auto relative z-10">
         {activeTab === 'player' && (
           <div className="flex flex-col items-center justify-between gap-4 py-1">
-            {/* Título + Eslogan exacto centrado + arco sutil */}
-            <div className="text-center space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-black italic tracking-tight text-[#FAF8F5] font-heading">
+            {/* Título + Eslogan exacto centrado al ancho del banner de señal en vivo */}
+            <div className="w-full text-center space-y-1">
+              <h1 className="w-full text-[clamp(1.9rem,9.4vw,2.85rem)] font-black italic tracking-tight leading-none text-[#FAF8F5] font-heading whitespace-nowrap">
                 SOMOS FM 88
               </h1>
-              <p className="text-xs sm:text-sm font-bold tracking-[0.12em] uppercase text-[#FAF8F5]/95 text-center">
+              <p className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#FAF8F5]/95 text-center">
                 LA PRIMERA SIEMPRE
               </p>
               <div className="flex justify-center pt-0.5" aria-hidden="true">
-                <svg viewBox="0 0 220 12" className="w-40 h-2">
+                <svg viewBox="0 0 280 12" className="w-56 sm:w-64 h-2.5">
                   <path
-                    d="M10 10 Q110 2 210 10"
+                    d="M10 10 Q140 2 270 10"
                     fill="none"
                     stroke="#FACC15"
                     strokeWidth="2.2"
@@ -155,11 +155,11 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
               />
             </div>
 
-            {/* Tarjeta Cristal Rojo Oscuro estilo muestra con cápsula SINTONIZA */}
+            {/* Tarjeta Cristal Rojo Oscuro estilo muestra con cápsula ESCUCHÁ */}
             <div className="w-full fm-glass-card rounded-2xl pt-5 pb-4 px-4 text-center space-y-1.5 relative mt-2">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                 <span className="inline-block px-5 py-0.5 rounded-full bg-[#FACC15] text-[#111111] text-[11px] font-black uppercase tracking-[0.18em] shadow-sm whitespace-nowrap">
-                  SINTONIZA
+                  ESCUCHÁ
                 </span>
               </div>
 
@@ -272,13 +272,13 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                 href={`${whatsappBaseUrl}?text=¡Hola%20FM88%20Somos%2088.3%20FM!%20Quiero%20pedir%20esta%20canción%20en%20vivo:`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 px-4 rounded-full bg-[#4A0415]/75 hover:bg-[#FACC15] border border-[#FACC15] text-[#FAF8F5] hover:text-[#111111] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors group"
+                className="w-full py-3 px-4 rounded-full bg-[#26d367] hover:bg-[#21ba5a] active:scale-[0.99] border border-white/25 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all"
               >
                 <i
-                  className="fa-brands fa-whatsapp text-base text-[#FACC15] group-hover:text-[#111111] transition-colors"
+                  className="fa-brands fa-whatsapp text-base text-white"
                   aria-hidden="true"
                 />
-                <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
+                <span className="font-bold tracking-wide text-white">PEDIDOS AL WHATSAPP</span>
               </a>
             </div>
           </div>
@@ -295,33 +295,55 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
               </h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-6 pt-4">
               {programs.map((prog) => {
                 const isCurrent = currentShow?.id === prog.id;
 
                 return (
                   <div
                     key={prog.id}
-                    className={`fm-glass-card rounded-2xl p-4 ${
+                    className={`relative fm-glass-card rounded-2xl overflow-visible min-h-[215px] flex flex-col justify-between ${
                       isCurrent ? 'ring-2 ring-[#FACC15]' : ''
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#FACC15] mb-1.5 tabular-nums">
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>{prog.timeSlot}</span>
-                      </span>
-                      {isCurrent && <span className="text-[#FAF8F5] font-extrabold">Al aire</span>}
+                    <div className="relative z-10 p-4 pr-[146px] flex-1 flex flex-col justify-between space-y-1.5">
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold text-[#FACC15] tabular-nums">
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3 h-3 shrink-0" />
+                            <span>{prog.timeSlot}</span>
+                          </span>
+                          {isCurrent && <span className="text-[#FAF8F5] font-extrabold">Al aire</span>}
+                        </div>
+
+                        <h3 className="text-base font-black text-[#FAF8F5] font-heading leading-tight">
+                          {prog.title}
+                        </h3>
+
+                        <p className="text-[11px] font-bold text-[#FACC15] flex items-start gap-1 leading-snug">
+                          <Mic className="w-3 h-3 shrink-0 mt-0.5" />
+                          <span>Con {prog.host}</span>
+                        </p>
+
+                        <p className="text-[11px] text-[#FAF8F5]/85 pt-0.5 leading-relaxed">
+                          {prog.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-white/15 flex flex-wrap items-center justify-between gap-1 text-[10px] font-semibold text-[#FAF8F5]/75">
+                        <span>{prog.statusCategory}</span>
+                        <span className="text-[#FACC15]">{prog.tags.join(' · ')}</span>
+                      </div>
                     </div>
 
-                    <h3 className="text-base font-black text-[#FAF8F5] font-heading">{prog.title}</h3>
-
-                    <p className="text-xs font-bold text-[#FACC15] mt-1 flex items-center gap-1.5">
-                      <Mic className="w-3.5 h-3.5 shrink-0" />
-                      <span>Con {prog.host}</span>
-                    </p>
-
-                    <p className="text-xs text-[#FAF8F5]/80 mt-2 leading-relaxed">{prog.description}</p>
+                    <div className="absolute right-0 bottom-0 h-[calc(100%+2.25rem)] w-auto flex items-end justify-end pointer-events-none select-none z-20">
+                      <img
+                        src={prog.image}
+                        alt={`Conductores de ${prog.title}: ${prog.host}`}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-auto max-w-none object-contain object-bottom rounded-br-2xl drop-shadow-[0_10px_16px_rgba(20,2,6,0.48)]"
+                      />
+                    </div>
                   </div>
                 );
               })}
@@ -352,10 +374,10 @@ export const SmartphoneView: React.FC<SmartphoneViewProps> = ({
                   href={`${whatsappBaseUrl}?text=¡Hola%20FM88!%20Quiero%20pedir%20una%20canción%20tropical:`}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 rounded-full bg-[#FAF8F5] hover:bg-white text-[#720612] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-full bg-[#26d367] hover:bg-[#21ba5a] border border-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors"
                 >
-                  <i className="fa-brands fa-whatsapp text-sm" aria-hidden="true" />
-                  <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
+                  <i className="fa-brands fa-whatsapp text-sm text-white" aria-hidden="true" />
+                  <span className="font-bold tracking-wide text-white">PEDIDOS AL WHATSAPP</span>
                 </a>
 
                 <a

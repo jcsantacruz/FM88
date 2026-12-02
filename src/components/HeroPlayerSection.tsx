@@ -40,26 +40,25 @@ export const HeroPlayerSection: React.FC<HeroPlayerSectionProps> = ({
       className="relative pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Titular principal e identificador centrado con eslogan exacto */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2">
+        {/* Titular principal e identificador centrado al ancho del banner principal */}
+        <div className="text-center max-w-4xl mx-auto mb-9 sm:mb-11 space-y-2.5">
           <h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-black italic tracking-tight leading-[1.04] text-[#FAF8F5] font-heading"
-            style={{ textWrap: 'balance' }}
+            className="w-full text-[clamp(2.5rem,7.2vw,6.35rem)] font-black italic tracking-tight leading-[0.98] text-[#FAF8F5] font-heading whitespace-nowrap"
           >
             SOMOS FM 88
           </h1>
 
-          <p className="text-[#FAF8F5]/95 text-sm sm:text-lg font-bold tracking-[0.14em] uppercase max-w-2xl mx-auto text-center">
+          <p className="text-[#FAF8F5]/95 text-sm sm:text-lg font-bold tracking-[0.16em] uppercase max-w-2xl mx-auto text-center">
             LA PRIMERA SIEMPRE
           </p>
 
           <div className="flex justify-center pt-0.5" aria-hidden="true">
-            <svg viewBox="0 0 240 12" className="w-48 h-2.5">
+            <svg viewBox="0 0 320 14" className="w-64 sm:w-80 h-3">
               <path
-                d="M12 10 Q120 2 228 10"
+                d="M12 12 Q160 2 308 12"
                 fill="none"
                 stroke="#FACC15"
-                strokeWidth="2.2"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeOpacity="0.85"
               />
@@ -87,12 +86,12 @@ export const HeroPlayerSection: React.FC<HeroPlayerSectionProps> = ({
 
             {/* Columna derecha: Reproductor claro y equilibrado */}
             <div className="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left space-y-6">
-              {/* Kicker SINTONIZA estilo muestra + Estado limpio */}
+              {/* Kicker ESCUCHÁ estilo muestra + Estado limpio */}
               <div className="space-y-2 w-full">
                 <div className="flex justify-center md:justify-start">
                   <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#FACC15] text-[#111111] text-[11px] font-black uppercase tracking-[0.18em] shadow-sm">
                     <Radio className="w-3 h-3" />
-                    <span>SINTONIZA</span>
+                    <span>ESCUCHÁ</span>
                   </span>
                 </div>
 
@@ -142,13 +141,13 @@ export const HeroPlayerSection: React.FC<HeroPlayerSectionProps> = ({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#4A0415]/75 hover:bg-[#FACC15] border border-[#FACC15] text-[#FAF8F5] hover:text-[#111111] transition-colors flex items-center gap-2.5 whitespace-nowrap group"
+                  className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#26d367] hover:bg-[#21ba5a] active:scale-95 border border-white/25 text-white shadow-md transition-all flex items-center gap-2.5 whitespace-nowrap"
                 >
                   <i
-                    className="fa-brands fa-whatsapp text-base text-[#FACC15] group-hover:text-[#111111] transition-colors"
+                    className="fa-brands fa-whatsapp text-base text-white"
                     aria-hidden="true"
                   />
-                  <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
+                  <span className="font-bold tracking-wide text-white">PEDIDOS AL WHATSAPP</span>
                 </a>
               </div>
 

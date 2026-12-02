@@ -35,11 +35,11 @@ export const WhatsAppCabinaSection: React.FC = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="shrink-0 bg-[#FAF8F5] hover:bg-white active:scale-95 text-[#720612] font-bold text-sm px-7 py-3.5 rounded-full shadow-md flex items-center gap-2.5 transition-all whitespace-nowrap"
+            className="shrink-0 bg-[#26d367] hover:bg-[#21ba5a] active:scale-95 text-white border border-white/25 font-bold text-sm px-7 py-3.5 rounded-full shadow-md flex items-center gap-2.5 transition-all whitespace-nowrap"
           >
-            <i className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
-            <span className="font-bold tracking-wide">PEDIDOS AL WHATSAPP</span>
-            <Send className="w-4 h-4" />
+            <i className="fa-brands fa-whatsapp text-base text-white" aria-hidden="true" />
+            <span className="font-bold tracking-wide text-white">PEDIDOS AL WHATSAPP</span>
+            <Send className="w-4 h-4 text-white" />
           </a>
         </div>
       </div>
